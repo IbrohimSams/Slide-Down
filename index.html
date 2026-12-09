@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>NEON SLIDE — cheksiz nishab o'yini</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <div class="vignette"></div>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div class="stat"><span class="label">MASOFA</span><span id="score">0</span></div>
+    <div class="stat center">
+      <span class="label" id="zoneName">ZONA 1</span>
+      <div class="bar"><i id="speedBar"></i></div>
+      <span class="mode-tag" id="modeTag">O'RTACHA</span>
+    </div>
+    <div class="stat right"><span class="label">REKORD</span><span id="best">0</span></div>
+  </div>
+
+  <button id="muteBtn" aria-label="Musiqani o'chirish / yoqish" title="Musiqa (M)">♪</button>
+
+  <!-- Bosh menyu -->
+  <div id="menu" class="panel">
+    <h1 class="logo">NEON<span>SLIDE</span></h1>
+    <p class="tag">Cheksiz nishabda sirpan. To'siqlardan qoch, bo'shliqlardan sakra, sariq balandlatgichlar bilan yangi zonalarga uch.</p>
+    <div class="modes" role="radiogroup" aria-label="Qiyinlik darajasi">
+      <button class="mode-btn" data-mode="easy" role="radio"><b>OSON</b><small>sekin, keng yo'l</small></button>
+      <button class="mode-btn" data-mode="medium" role="radio"><b>O'RTACHA</b><small>tezroq, ko'proq to'siq</small></button>
+      <button class="mode-btn" data-mode="hard" role="radio"><b>QIYIN</b><small>juda tez, tor yo'l</small></button>
+    </div>
+    <button id="playBtn" class="btn">BOSHLASH</button>
+    <div class="keys">
+      <kbd>←</kbd><kbd>→</kbd> yoki <kbd>A</kbd><kbd>D</kbd> boshqarish<br>
+      <kbd>SPACE</kbd> yoki <kbd>↑</kbd> sakrash<br>
+      <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> qiyinlik &nbsp; <kbd>M</kbd> musiqa &nbsp; <kbd>G</kbd> yorug'lik effekti
+    </div>
+    <p class="best-line"><span id="menuModeName">O'RTACHA</span> rejimida rekord: <b id="menuBest">0</b> m</p>
+  </div>
+
+  <!-- O'yin tugadi -->
+  <div id="over" class="panel hidden">
+    <h2>O'YIN TUGADI</h2>
+    <p id="reason"></p>
+    <div id="newRecord" class="hidden">YANGI REKORD!</div>
+    <div class="result">
+      <div><span class="label">MASOFA</span><b id="finalScore">0</b></div>
+      <div><span class="label">REKORD</span><b id="finalBest">0</b></div>
+    </div>
+    <div class="row-btns">
+      <button id="retryBtn" class="btn">QAYTA URINISH</button>
+      <button id="menuBtn" class="btn ghost">REJIMNI O'ZGARTIRISH</button>
+    </div>
+    <p class="keys"><kbd>ENTER</kbd> qayta &nbsp; <kbd>ESC</kbd> menyu</p>
+  </div>
+
+  <!-- Telefon uchun boshqaruv -->
+  <div id="touch">
+    <div class="grp"><button data-act="left" aria-label="Chapga">◀</button><button data-act="right" aria-label="O'ngga">▶</button></div>
+    <div class="grp"><button data-act="jump" aria-label="Sakrash">▲</button></div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
